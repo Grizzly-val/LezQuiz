@@ -1,0 +1,30 @@
+CREATE DATABASE lezquiz_db;
+
+USE lezquiz_db;
+
+CREATE TABLE QuizTaker (
+    TakerID INT AUTO_INCREMENT PRIMARY KEY,
+    FullName VARCHAR(100),
+    Email VARCHAR(100) UNIQUE,
+    Password VARCHAR(100)
+);
+
+
+
+CREATE TABLE Subject (
+    SubjectID INT PRIMARY KEY,
+    SubjectName VARCHAR(50),
+    SubjectPoints INT
+);
+
+
+
+CREATE TABLE QuizRecord (
+    RecordID INT AUTO_INCREMENT PRIMARY KEY,
+    TakerID INT,
+    SubjectID INT,
+    DateTimeTaken DATETIME DEFAULT CURRENT_TIMESTAMP,
+    Points INT NOT NULL,
+    FOREIGN KEY (TakerID) REFERENCES QuizTaker(TakerID),
+    FOREIGN KEY (SubjectID) REFERENCES Subject(SubjectID)
+);
